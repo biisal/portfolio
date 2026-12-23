@@ -112,7 +112,7 @@ export default function Home({ latestPosts }: { latestPosts: BlogPost[] }) {
           <h2 className="font-bold text-man-bright">SYNOPSIS</h2>
           <div className="mt-2 space-y-4 sm:pl-[4ch]">
             <p>
-              <b className="text-man-bright">biisal</b> [--backend]
+              <b className="text-man-bright">biisal</b> [--software-engineer]
               [--fullstack]
             </p>
           </div>
@@ -121,27 +121,13 @@ export default function Home({ latestPosts }: { latestPosts: BlogPost[] }) {
         <section className="mt-14">
           <h2 className="font-bold text-man-bright">DESCRIPTION</h2>
           <div className="mt-2 space-y-4 sm:pl-[4ch]">
+            <p>Hi I'm Avisek.</p>
             <p>
-              Full-stack developer from India, these days focused on the
-              backend.
+              I love tweaking things and seeing what happens. :0
+              <br />
+              maybe I love Databases too
             </p>
-            <p>
-              I enjoy learning new technologies, but I love exploring how the
-              old ones actually work.
-            </p>
-            <p>
-              Currently building{" "}
-              <a
-                href="https://bai.codeltix.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={linkClass}
-              >
-                bAI
-              </a>
-              .
-            </p>
-            <p>You found the place; stay as long as you like.</p>
+            <p>No Bloat.. You found the place; stay as long as you like.</p>
           </div>
         </section>
 
@@ -163,27 +149,6 @@ export default function Home({ latestPosts }: { latestPosts: BlogPost[] }) {
                 ) : null}
               </p>
             ))}
-          </div>
-        </section>
-
-        <section className="mt-14">
-          <h2 className="font-bold text-man-bright">MY PROJECTS</h2>
-          <div className="mt-2 space-y-4 sm:pl-[4ch]">
-            <ul className="space-y-4">
-              {FILES.map((file) => (
-                <li key={file.name}>
-                  <a
-                    href={file.href}
-                    target={file.external ? "_blank" : undefined}
-                    rel={file.external ? "noopener noreferrer" : undefined}
-                    className={linkClass}
-                  >
-                    {file.name}
-                  </a>
-                  <span className="block">{file.description}</span>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
@@ -214,6 +179,11 @@ export default function Home({ latestPosts }: { latestPosts: BlogPost[] }) {
                 </li>
               ))}
             </ul>
+            <p>
+              <a href="/os" className={linkClass}>
+                all contributions →
+              </a>
+            </p>
           </div>
         </section>
 
@@ -238,6 +208,27 @@ export default function Home({ latestPosts }: { latestPosts: BlogPost[] }) {
                 all writing →
               </a>
             </p>
+          </div>
+        </section>
+
+        <section className="mt-14">
+          <h2 className="font-bold text-man-bright">MY PROJECTS</h2>
+          <div className="mt-2 space-y-4 sm:pl-[4ch]">
+            <ul className="space-y-4">
+              {FILES.map((file) => (
+                <li key={file.name}>
+                  <a
+                    href={file.href}
+                    target={file.external ? "_blank" : undefined}
+                    rel={file.external ? "noopener noreferrer" : undefined}
+                    className={linkClass}
+                  >
+                    {file.name}
+                  </a>
+                  <span className="block">{file.description}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
