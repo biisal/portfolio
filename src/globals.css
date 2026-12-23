@@ -2,27 +2,41 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Clean mode (dock toggle, `data-clean` on <html>): style it next to the
- * markup with `clean:` classes, e.g. `clean:hidden`, `clean:max-w-(--clean-page)`.
- */
-@custom-variant clean (&:where([data-clean], [data-clean] *));
-
-/* Short-window variants (viewport height), stack with breakpoints: `lg:short-800:py-12`. */
-@custom-variant short-800 (@media (max-height: 800px));
-@custom-variant short-700 (@media (max-height: 700px));
-@custom-variant short-640 (@media (max-height: 640px));
-@custom-variant short-560 (@media (max-height: 560px));
-
 :root {
+  --background: #f4ecd8;
+  --foreground: #2a231b;
+
+  --primary: #8b4a2b;
+  --primary-foreground: #f4ecd8;
+
+  --secondary: #ece2ca;
+  --secondary-foreground: #2a231b;
+
+  --muted: #ece2ca;
+  --muted-foreground: #453b30;
+
+  --accent: #e4d8bc;
+  --accent-foreground: #2a231b;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #fecaca;
+
+  --border: #dccfb3;
+  --input: #dccfb3;
+  --ring: #736655;
+  --radius: 0.375rem;
+
+  /* biisal(1) man-page palette */
+  --man-bg: #f4ecd8;
+  --man-text: #453b30;
+  --man-bright: #2a231b;
+  --man-dim: #736655;
+  --man-accent: #8b4a2b;
+}
+
+.dark {
   --background: #0b0c0e;
   --foreground: #e8e6df;
-
-  --card: #0f1114;
-  --card-foreground: #e8e6df;
-
-  --popover: #0f1114;
-  --popover-foreground: #e8e6df;
 
   --primary: #d9a866;
   --primary-foreground: #0b0c0e;
@@ -36,30 +50,12 @@
   --accent: #1a1d22;
   --accent-foreground: #e8e6df;
 
-  --signal: #d9a866;
-
   --destructive: #dc2626;
   --destructive-foreground: #fecaca;
 
   --border: #202328;
   --input: #202328;
   --ring: #7d8079;
-
-  --chart-1: #8f8f8f;
-  --chart-2: #737373;
-  --chart-3: #a3a3a3;
-  --chart-4: #525252;
-  --chart-5: #d4d4d4;
-
-  --sidebar: #0b0c0e;
-  --sidebar-foreground: #e8e6df;
-  --sidebar-primary: #d9a866;
-  --sidebar-primary-foreground: #0b0c0e;
-  --sidebar-accent: #1a1d22;
-  --sidebar-accent-foreground: #e8e6df;
-  --sidebar-border: #202328;
-  --sidebar-ring: #7d8079;
-  --radius: 0.375rem;
 
   /* biisal(1) man-page palette */
   --man-bg: #0b0c0e;
@@ -72,12 +68,6 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
 
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
@@ -98,70 +88,16 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-
-  --font-sans: var(--font-newsreader);
-  --font-serif: var(--font-newsreader);
-  --color-signal: var(--signal);
   --color-man-bg: var(--man-bg);
   --color-man-text: var(--man-text);
   --color-man-bright: var(--man-bright);
   --color-man-dim: var(--man-dim);
   --color-man-accent: var(--man-accent);
 
-  --animate-marquee: marquee var(--duration) infinite linear;
-  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
-  --animate-spin-slow: spin 5s linear infinite;
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
-
-  @keyframes accordion-down {
-    from {
-      height: 0;
-    }
-
-    to {
-      height: var(--radix-accordion-content-height);
-    }
-  }
-
-  @keyframes accordion-up {
-    from {
-      height: var(--radix-accordion-content-height);
-    }
-
-    to {
-      height: 0;
-    }
-  }
-
   --color-blog-bg: var(--background);
   --color-blog-fg: var(--muted-foreground);
-  --color-blog-black: var(--secondary);
-  --color-blog-red: var(--destructive);
-  --color-blog-green: var(--muted-foreground);
-  --color-blog-green-light: var(--muted-foreground);
-  --color-blog-yellow: var(--muted-foreground);
   --color-blog-orange: var(--primary);
-  --color-blog-blue: var(--muted-foreground);
-  --color-blog-magenta: var(--muted-foreground);
-  --color-blog-cyan: var(--primary);
   --color-blog-white: var(--foreground);
-  --color-blog-selection-bg: var(--accent);
-  --color-blog-active-border: var(--ring);
   --color-blog-inactive-border: var(--border);
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -177,6 +113,13 @@
 
   html {
     scroll-behavior: smooth;
+    background-color: var(--man-bg);
+    color: var(--man-text);
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
@@ -196,7 +139,6 @@
   }
 }
 
-/* Custom scrollbar styles for all scrollable elements */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -215,7 +157,6 @@
   background: var(--muted-foreground);
 }
 
-/* Firefox scrollbar */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
@@ -223,70 +164,4 @@
 
 .giscus-header {
   display: none !important;
-}
-
-@keyframes contrib-blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.25;
-  }
-}
-
-.contrib-blink {
-  animation: contrib-blink 3s steps(1, end) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .contrib-blink {
-    animation: none;
-  }
-}
-
-/* Clean mode: global tokens and the motion switch. Layout lives in `clean:` classes. */
-:root {
-  /* Clean-mode page column, side padding included (42rem of text). */
-  --clean-page: 47rem;
-}
-
-[data-clean] {
-  scroll-behavior: auto;
-}
-
-[data-clean] *,
-[data-clean] *::before,
-[data-clean] *::after {
-  animation: none !important;
-  transition: none !important;
-}
-
-/* Blur/fade-in. `.js` is set by an inline script in <head>, so no-JS visitors see everything. */
-.js .fade {
-  opacity: 0;
-  filter: blur(6px);
-  transform: translateY(-6px);
-}
-.js .fade.in {
-  opacity: 1;
-  filter: none;
-  transform: none;
-  transition:
-    opacity 0.4s ease-out var(--fade-delay),
-    filter 0.4s ease-out var(--fade-delay),
-    transform 0.4s ease-out var(--fade-delay);
-}
-[data-clean] .fade,
-[data-clean] .fade.in {
-  opacity: 1;
-  filter: none;
-  transform: none;
-  transition: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .js .fade { opacity: 1; filter: none; transform: none; }
-}
-@keyframes grow-x {
-  from { width: 0; }
 }

@@ -1,4 +1,5 @@
 import { Link } from "@/components/link";
+import { PageHeader } from "@/components/page-header";
 import { PageShell } from "@/components/page-shell";
 
 export default function TagsIndexPage({
@@ -7,18 +8,20 @@ export default function TagsIndexPage({
   tags: { name: string; count: number }[];
 }) {
   return (
-    <PageShell compact>
-      <header className="mb-14">
+    <PageShell>
+      <PageHeader>
         <Link
           to="/blog"
-          className="mb-8 inline-block font-mono text-[13px] text-man-accent underline underline-offset-4"
+          className="text-man-accent underline underline-offset-4"
         >
           ← all writing
         </Link>
+      </PageHeader>
+      <div className="mb-14">
         <h1 className="font-mono text-2xl font-bold text-man-bright">
           TAGS ({tags.length})
         </h1>
-      </header>
+      </div>
 
       {tags.length === 0 ? (
         <p className="font-mono text-[15px] text-man-text">No tags found.</p>

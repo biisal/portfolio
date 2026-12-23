@@ -1,18 +1,23 @@
 import { BlogList } from "@/components/blog/blog-list";
+import { PageHeader } from "@/components/page-header";
 import type { BlogPost } from "@/lib/types";
 
 export default function BlogIndex({ allPosts }: { allPosts: BlogPost[] }) {
   return (
     <div className="mx-auto max-w-[68ch] px-6 font-mono text-[15px] leading-7 break-words text-man-text">
-      <header className="py-8 text-[13px]">
+      <PageHeader>
         <a href="/" className="text-man-accent underline underline-offset-4">
           ← biisal(1)
         </a>
-      </header>
+      </PageHeader>
 
-      <main className="pt-6 pb-20">
-        <h1 className="mb-6 font-bold text-man-bright">NOTES</h1>
-        {allPosts.length === 0 ? <p>No posts found.</p> : <BlogList posts={allPosts} />}
+      <h1 className="pt-6 mb-6 font-bold text-man-bright">NOTES</h1>
+      <main className="  pl-4">
+        {allPosts.length === 0 ? (
+          <p>No posts found.</p>
+        ) : (
+          <BlogList posts={allPosts} />
+        )}
       </main>
     </div>
   );

@@ -4,7 +4,8 @@ excerpt: "I built a web-based database management tool using Go that lets you ma
 coverImage: "https://res.cloudinary.com/dorxspa9g/image/upload/v1782060358/blog-content/khjpvbflmmbvhojxcypo.png"
 audio: "https://res.cloudinary.com/dorxspa9g/video/upload/v1782148718/output_ywjgq4.wav"
 authorName: "Avisek"
-tags: ["project","rowsql","go","react","sql","postgresql","sqlite","mysql"]
+tags:
+  ["project", "rowsql", "go", "react", "sql", "postgresql", "sqlite", "mysql"]
 isProject: true
 published: true
 date: "2026-06-21T16:18:58.334Z"
@@ -14,12 +15,27 @@ updated: "2026-11-20T02:32:00.967Z"
 import { Player } from "@/components/player";
 
 <div class="relative w-full aspect-2/1 rounded-lg overflow-hidden border border-blog-inactive-border mb-8">
-<img src="https://res.cloudinary.com/dorxspa9g/image/upload/v1782060358/blog-content/khjpvbflmmbvhojxcypo.png" alt="" aria-hidden="true" class="w-full h-full! object-cover" loading="lazy" />
-<div class="w-full h-full backdrop-blur-sm absolute inset-0"></div>
-<img src="https://res.cloudinary.com/dorxspa9g/image/upload/v1782060358/blog-content/khjpvbflmmbvhojxcypo.png" alt="I built a multi-database management tool - RowSQL" fetchpriority="high" class="absolute inset-0 mx-auto h-full! w-auto object-cover" />
+  <img
+    src="https://res.cloudinary.com/dorxspa9g/image/upload/v1782060358/blog-content/khjpvbflmmbvhojxcypo.png"
+    alt=""
+    aria-hidden="true"
+    class="w-full h-full! object-cover"
+    loading="lazy"
+  />
+  <div class="w-full h-full backdrop-blur-sm absolute inset-0"></div>
+  <img
+    src="https://res.cloudinary.com/dorxspa9g/image/upload/v1782060358/blog-content/khjpvbflmmbvhojxcypo.png"
+    alt="I built a multi-database management tool - RowSQL"
+    fetchpriority="high"
+    class="absolute inset-0 mx-auto h-full! w-auto object-cover"
+  />
 </div>
 
-<Player url="https://res.cloudinary.com/dorxspa9g/video/upload/v1782148718/output_ywjgq4.wav" className="sticky top-20 mb-4 z-40" client:visible />
+<Player
+  url="https://res.cloudinary.com/dorxspa9g/video/upload/v1782148718/output_ywjgq4.wav"
+  className="sticky top-20 mb-4 z-40"
+  client:visible
+/>
 
 ### Why I built RowSQL ?
 
@@ -79,9 +95,9 @@ To communicate with databases, we need a driver.
 
 Drivers I have used in this app:
 
--   github.com/jackc/pgx - for PostgreSQL
--   modernc.org/sqlite - for SQLite (no CGO headache)
--   github.com/go-sql-driver/mysql - to connect with MySQL
+- github.com/jackc/pgx - for PostgreSQL
+- modernc.org/sqlite - for SQLite (no CGO headache)
+- github.com/go-sql-driver/mysql - to connect with MySQL
 
 I used sqlx as a lightweight extension that is built on top of database/sql. Even though the use of sqlx was very minimal in the project.
 
@@ -91,14 +107,53 @@ Initially, I was only using Go's standard HTTP library, but then I found somethi
 
 There is a package named [huma](https://huma.rocks) which makes your API OpenAPI compatible.
 
-<figure class="my-10 font-mono text-[0.9rem] leading-normal text-(--post-text) flex flex-col gap-3 sm:grid sm:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)_2.5rem_minmax(0,1fr)] sm:grid-rows-3 sm:items-center sm:gap-x-0 sm:gap-y-8" aria-label="Three RowSQL clients send requests to the API layer, which calls the service layer, which runs the DB execution"><div class="border border-(--post-muted) px-4 py-3.5 text-center order-1 sm:order-none sm:col-start-1 sm:row-start-1">RowSQL Client</div><div class="border border-(--post-muted) px-4 py-3.5 text-center order-2 sm:order-none sm:col-start-1 sm:row-start-2">RowSQL Client</div><div class="border border-(--post-muted) px-4 py-3.5 text-center order-3 sm:order-none sm:col-start-1 sm:row-start-3">RowSQL Client</div><span class="grid place-items-center text-[1.4rem] leading-none text-(--post-muted) order-4 sm:order-none sm:col-start-2 sm:row-start-1"><span class="sm:hidden">↓</span><span class="hidden sm:inline">↘</span></span> <span class="grid place-items-center text-[1.4rem] leading-none text-(--post-muted) hidden sm:grid sm:col-start-2 sm:row-start-2">→</span> <span class="grid place-items-center text-[1.4rem] leading-none text-(--post-muted) hidden sm:grid sm:col-start-2 sm:row-start-3">↗</span><div class="border border-(--post-muted) px-4 py-3.5 text-center order-5 sm:order-none sm:col-start-3 sm:row-start-2">API layer</div><span class="grid place-items-center text-[1.4rem] leading-none text-(--post-muted) order-6 sm:order-none sm:col-start-4 sm:row-start-2"><span class="sm:hidden">↓</span><span class="hidden sm:inline">→</span></span><div class="border border-(--post-muted) px-4 py-3.5 text-center order-7 sm:order-none sm:col-start-5 sm:row-start-2">service layer</div><div class="border border-(--post-muted) px-4 py-3.5 text-center relative order-8 mt-6 sm:order-none sm:col-start-5 sm:row-start-3 sm:mt-0"><span class="absolute inset-x-0 -top-7 text-center text-[1.4rem] leading-6 text-(--post-muted)">↓</span>DB execution</div></figure>
+<figure
+  class="my-10 font-mono text-[0.9rem] leading-normal text-(--post-text) flex flex-col gap-3 sm:grid sm:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)_2.5rem_minmax(0,1fr)] sm:grid-rows-3 sm:items-center sm:gap-x-0 sm:gap-y-8"
+  aria-label="Three RowSQL clients send requests to the API layer, which calls the service layer, which runs the DB execution"
+>
+  <div class="border border-(--post-muted) px-4 py-3.5 text-center order-1 sm:order-none sm:col-start-1 sm:row-start-1">
+    RowSQL Client
+  </div>
+  <div class="border border-(--post-muted) px-4 py-3.5 text-center order-2 sm:order-none sm:col-start-1 sm:row-start-2">
+    RowSQL Client
+  </div>
+  <div class="border border-(--post-muted) px-4 py-3.5 text-center order-3 sm:order-none sm:col-start-1 sm:row-start-3">
+    RowSQL Client
+  </div>
+  <span class="grid place-items-center text-[1.4rem] leading-none text-(--post-muted) order-4 sm:order-none sm:col-start-2 sm:row-start-1">
+    <span class="sm:hidden">↓</span>
+    <span class="hidden sm:inline">↘</span>
+  </span>{" "}
+  <span class="grid place-items-center text-[1.4rem] leading-none text-(--post-muted) hidden sm:grid sm:col-start-2 sm:row-start-2">
+    →
+  </span>{" "}
+  <span class="grid place-items-center text-[1.4rem] leading-none text-(--post-muted) hidden sm:grid sm:col-start-2 sm:row-start-3">
+    ↗
+  </span>
+  <div class="border border-(--post-muted) px-4 py-3.5 text-center order-5 sm:order-none sm:col-start-3 sm:row-start-2">
+    API layer
+  </div>
+  <span class="grid place-items-center text-[1.4rem] leading-none text-(--post-muted) order-6 sm:order-none sm:col-start-4 sm:row-start-2">
+    <span class="sm:hidden">↓</span>
+    <span class="hidden sm:inline">→</span>
+  </span>
+  <div class="border border-(--post-muted) px-4 py-3.5 text-center order-7 sm:order-none sm:col-start-5 sm:row-start-2">
+    service layer
+  </div>
+  <div class="border border-(--post-muted) px-4 py-3.5 text-center relative order-8 mt-6 sm:order-none sm:col-start-5 sm:row-start-3 sm:mt-0">
+    <span class="absolute inset-x-0 -top-7 text-center text-[1.4rem] leading-6 text-(--post-muted)">
+      ↓
+    </span>
+    DB execution
+  </div>
+</figure>
 
 For the frontend, I'm using:
 
--   [React](https://react.dev)
--   [Shadcn UI](https://ui.shadcn.com) for components
--   [Zod](https://zod.dev) for validation and types
--   [TanStack Table](https://tanstack.com/table/latest) and [TanStack Query](https://tanstack.com/query/latest)
+- [React](https://react.dev)
+- [Shadcn UI](https://ui.shadcn.com) for components
+- [Zod](https://zod.dev) for validation and types
+- [TanStack Table](https://tanstack.com/table/latest) and [TanStack Query](https://tanstack.com/query/latest)
 
 Here, I'm using [hey-api](https://github.com/hey-api/hey-api), which I found in a FastAPI boilerplate code.
 
@@ -154,11 +209,11 @@ The biggest challenge was not just executing queries, but handling the differenc
 
 Things like:
 
--   Different data types
--   Different SQL syntax
--   Different ways to get table information
--   Different ways to identify rows
--   Different error messages returned by databases
+- Different data types
+- Different SQL syntax
+- Different ways to get table information
+- Different ways to identify rows
+- Different error messages returned by databases
 
 I had to create a layer that handles these differences so RowSQL can provide a similar experience across different databases.
 
@@ -196,27 +251,25 @@ curl -fsSL https://raw.githubusercontent.com/biisal/rowsql/refs/heads/main/insta
 For windows you can download exe file from [github.com/biisal/rowsql/releases](https://github.com/biisal/rowsql/releases) and run the downloaded exe
 
 2.  **Start RowSQL**: Type `rowsql` in your terminal.
-    
 3.  **Setup Configuration**: If it's your first run, RowSQL will ask to create a default configuration file. Type `y` and press Enter.
-    
 4.  **Find your config**: The settings are stored in a file named `config.json` in your home directory:
-    
-    -   **Unix/Mac**: `~/.rowsql/config.json`
-    -   **Windows**: `%USERPROFILE%\.rowsql\config.json`
+
+    - **Unix/Mac**: `~/.rowsql/config.json`
+    - **Windows**: `%USERPROFILE%\.rowsql\config.json`
+
 5.  **Connect your database**: Open `config.json` and add your database details. Here is a full example with multiple databases:
-    
 
 ```json
 {
   "connections": [
-   {
-	  "port": 8000,
-	  "db_string": "my_local_data.db"
-	},
-	{
-	  "port": 8081,
-	  "db_string": "postgres://admin:password@localhost:5432/customers"
-	}
+    {
+      "port": 8000,
+      "db_string": "my_local_data.db"
+    },
+    {
+      "port": 8081,
+      "db_string": "postgres://admin:password@localhost:5432/customers"
+    }
   ],
   "disable_auto_update": false,
   "max_items_per_page": 50,
@@ -266,6 +319,11 @@ Currently, RowSQL doesn't support relational table management, which will be the
 
 Most of RowSQL was built through live streams on YouTube.
 
-<iframe src="https://www.youtube.com/embed/T2lpB4svquI?si=YFBTAnwYM9ubJNdj" title="YouTube video player" class="w-full aspect-video border-0" allowFullScreen />
+<iframe
+  src="https://www.youtube.com/embed/T2lpB4svquI?si=YFBTAnwYM9ubJNdj"
+  title="YouTube video player"
+  class="w-full aspect-video border-0"
+  allowFullScreen
+/>
 
 Thanks for reading.. ❤️ leave a comment if you found anything useful.

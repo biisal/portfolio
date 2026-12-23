@@ -22,7 +22,7 @@ export default function BlogPagination({
       <div className="mt-2 space-y-2 sm:pl-[4ch]">
         {prevPost && (
           <p>
-            <span className="text-man-dim">prev  </span>
+            <span className="text-man-dim">prev </span>
             <Link
               to={`/blog/${prevPost.slug}`}
               className="text-man-accent underline underline-offset-4"
@@ -33,7 +33,7 @@ export default function BlogPagination({
         )}
         {nextPost && (
           <p>
-            <span className="text-man-dim">next  </span>
+            <span className="text-man-dim">next </span>
             <Link
               to={`/blog/${nextPost.slug}`}
               className="text-man-accent underline underline-offset-4"

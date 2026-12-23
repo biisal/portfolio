@@ -12,9 +12,20 @@ updated: "2026-11-20T02:13:03.862Z"
 ---
 
 <div class="relative w-full aspect-2/1 rounded-lg overflow-hidden border border-blog-inactive-border mb-8">
-<img src="https://res.cloudinary.com/dorxspa9g/image/upload/v1779956535/shell-blog-comp_pshwy4.png" alt="" aria-hidden="true" class="w-full h-full! object-cover" loading="lazy" />
-<div class="w-full h-full backdrop-blur-sm absolute inset-0"></div>
-<img src="https://res.cloudinary.com/dorxspa9g/image/upload/v1779956535/shell-blog-comp_pshwy4.png" alt="The only shell (terminal) config you need" fetchpriority="high" class="absolute inset-0 mx-auto h-full! w-auto object-cover" />
+  <img
+    src="https://res.cloudinary.com/dorxspa9g/image/upload/v1779956535/shell-blog-comp_pshwy4.png"
+    alt=""
+    aria-hidden="true"
+    class="w-full h-full! object-cover"
+    loading="lazy"
+  />
+  <div class="w-full h-full backdrop-blur-sm absolute inset-0"></div>
+  <img
+    src="https://res.cloudinary.com/dorxspa9g/image/upload/v1779956535/shell-blog-comp_pshwy4.png"
+    alt="The only shell (terminal) config you need"
+    fetchpriority="high"
+    class="absolute inset-0 mx-auto h-full! w-auto object-cover"
+  />
 </div>
 
 ## I Spent Months Building My Shell Config So You Don’t Have To
@@ -29,21 +40,21 @@ Now I haven’t touched the core setup in 6 months, which probably means I final
 
 ### My plugin manager **free** config includes:
 
--   Fast and minimal Zsh setup
--   Smart directory jumping using zoxid
--   Fuzzy search everywhere with fzf
--   Git-aware custom prompt
--   Custom widgets for notes, diary, and MDN browsing
--   Instant note-taking workflow inside Neovim
--   Syntax highlighting and command autosuggestions
--   Fast tab completion with fuzzy matching
--   Docker utility aliases and cleanup helpers
--   Large shared shell history across sessions
--   Cross-platform workflow between Linux and macOS
--   Terminal-first productivity setup
--   Minimal plugins with low maintenance
--   Keyboard-driven workflow with custom keybindings
--   Reproducible and stable daily-driver configuration
+- Fast and minimal Zsh setup
+- Smart directory jumping using zoxid
+- Fuzzy search everywhere with fzf
+- Git-aware custom prompt
+- Custom widgets for notes, diary, and MDN browsing
+- Instant note-taking workflow inside Neovim
+- Syntax highlighting and command autosuggestions
+- Fast tab completion with fuzzy matching
+- Docker utility aliases and cleanup helpers
+- Large shared shell history across sessions
+- Cross-platform workflow between Linux and macOS
+- Terminal-first productivity setup
+- Minimal plugins with low maintenance
+- Keyboard-driven workflow with custom keybindings
+- Reproducible and stable daily-driver configuration
 
 > Assuming you already have Zsh installed
 
@@ -197,7 +208,7 @@ HISTFILE="$HOME/.zsh_history"
 HISTSIZE=500000
 SAVEHIST=500000
 setopt appendhistory
-setopt INC_APPEND_HISTORY  
+setopt INC_APPEND_HISTORY
 setopt SHARE_HISTORY
 ```
 
@@ -231,8 +242,8 @@ note_logic(){
 	cd - > /dev/null
 }
 
-notes_logic() { 
-	cd ~/notes || return 
+notes_logic() {
+	cd ~/notes || return
 	local count=$(ls -1 **/*.md | wc -l | tr -d ' ')
 	fileName=$(fzf --prompt="~/notes [$count]> " --border=rounded \
 		--margin=1,2 \

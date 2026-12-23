@@ -1,9 +1,8 @@
 ---
 import "@/globals.css";
 
-import { Font } from "astro:assets";
 import { KeyboardScroll } from "@/components/keyboard-scroll";
-import { cleanModeScript } from "@/lib/clean-mode";
+import { themeScript } from "@/lib/theme";
 
 interface Props {
   title: string;
@@ -29,13 +28,11 @@ const url = `${SITE}${path === "/" ? "" : path}`;
 ---
 
 <!doctype html>
-<html lang="en" class="dark" style="background:#0b0c0e;color:#a9aca6;color-scheme:dark">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.ico" />
-    <Font cssVariable="--font-newsreader" preload={[{ style: "normal" }]} />
-    <Font cssVariable="--font-plex-mono" preload={[{ weight: 400 }]} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
@@ -66,7 +63,7 @@ const url = `${SITE}${path === "/" ? "" : path}`;
         />
       )
     }
-    <script is:inline set:html={`document.documentElement.classList.add("js");${cleanModeScript}`} />
+    <script is:inline set:html={themeScript} />
     <script
       is:inline
       async
@@ -80,23 +77,24 @@ const url = `${SITE}${path === "/" ? "" : path}`;
       gtag("config", "G-WECNP4P9E6");
     </script>
   </head>
-  <body class="bg-man-bg text-man-text font-mono text-[15px] leading-7 break-words">
-    <slot />
+  <body class="flex min-h-screen flex-col bg-man-bg text-man-text font-mono text-[15px] leading-7 break-words">
+    <div class="flex-1">
+      <slot />
+    </div>
+    <footer class="mx-auto flex w-full max-w-[68ch] justify-between px-6 py-8 text-[13px] text-man-dim">
+      <span>biis.al</span>
+      <span>2026</span>
+    </footer>
     <script is:inline>
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (!e.isIntersecting) continue;
-            e.target.classList.add("in");
-            io.unobserve(e.target);
-          }
-        },
-        { rootMargin: "0px 0px -50px 0px" }
-      );
-      for (const el of document.querySelectorAll(".fade")) {
-        if (el.dataset.fade === "view") io.observe(el);
-        else requestAnimationFrame(() => el.classList.add("in"));
-      }
+      document.addEventListener("click", (e) => {
+        const btn = e.target instanceof Element ? e.target.closest("[data-theme-toggle]") : null;
+        if (!btn) return;
+        const next = document.documentElement.classList.toggle("dark") ? "dark" : "light";
+        try {
+          localStorage.setItem("theme", next);
+        } catch {}
+        window.dispatchEvent(new Event("theme-change"));
+      });
     </script>
     <KeyboardScroll client:only="react" />
   </body>

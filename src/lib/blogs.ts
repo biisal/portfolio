@@ -4,24 +4,28 @@ import type { BlogPost } from "@/lib/types";
 const entries = await getCollection("blog", ({ data }) => data.published);
 
 const allPosts: BlogPost[] = entries
-  .map(({ id, data }) => ({
-    id,
-    slug: id,
-    title: data.title,
-    excerpt: data.excerpt,
-    authorName: data.authorName,
-    coverImage: data.coverImage,
-    audio: data.audio,
-    published: data.published,
-    tags: data.tags,
-    isProject: data.isProject,
-    created_at: data.date,
-    updated_at: data.updated ?? data.date,
-  }) satisfies BlogPost)
+  .map(
+    ({ id, data }) =>
+      ({
+        id,
+        slug: id,
+        title: data.title,
+        excerpt: data.excerpt,
+        authorName: data.authorName,
+        coverImage: data.coverImage,
+        audio: data.audio,
+        published: data.published,
+        tags: data.tags,
+        isProject: data.isProject,
+        created_at: data.date,
+        updated_at: data.updated ?? data.date,
+      }) satisfies BlogPost
+  )
   .sort((a, b) => b.created_at.getTime() - a.created_at.getTime());
 
 /** Content-collection entry for a slug; render it with `render(entry)`. */
-export const getPostEntry = (slug: string) => entries.find((e) => e.id === slug)!;
+export const getPostEntry = (slug: string) =>
+  entries.find((e) => e.id === slug)!;
 
 export const getPosts = (filter: "all" | "project" = "all", limit?: number) => {
   const posts =

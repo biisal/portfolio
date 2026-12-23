@@ -75,21 +75,43 @@
 }
 
 @keyframes ast-draw {
-  to { stroke-dashoffset: 0; }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 @keyframes ast-fade {
-  to { opacity: 1; }
+  to {
+    opacity: 1;
+  }
 }
 /* Travels the whole edge in the first ~22% (1.8s) of the cycle, then rests. */
 @keyframes ast-flow {
-  0% { transform: translate(0, 0); opacity: 0; }
-  5% { opacity: 1; }
-  17% { opacity: 1; }
-  22%, 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  17% {
+    opacity: 1;
+  }
+  22%,
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
 }
 @keyframes ast-ring {
-  0%, 30%, 100% { stroke: var(--muted); }
-  6%, 16% { stroke: var(--accent); }
+  0%,
+  30%,
+  100% {
+    stroke: var(--muted);
+  }
+  6%,
+  16% {
+    stroke: var(--accent);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

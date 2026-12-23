@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/page-header";
 import { email } from "@/lib/config";
 import { experience } from "@/lib/experience";
 import { PULL_REQUESTS } from "@/lib/repos";
@@ -10,31 +11,36 @@ const FILES = [
     name: "bAI",
     href: "https://bai.codeltix.com",
     external: true,
-    description: "my coding-agent harness. It snapshots what the agent changes, so I can roll it back.",
+    description:
+      "my coding-agent harness. It snapshots what the agent changes, so I can roll it back.",
   },
   {
     name: "RowSQL",
     href: "/blog/i-built-a-multi-database-management-tool-rowsql",
     external: false,
-    description: "a web admin panel for PostgreSQL, MySQL and SQLite. Paste a connection string and edit your data.",
+    description:
+      "a web admin panel for PostgreSQL, MySQL and SQLite. Paste a connection string and edit your data.",
   },
   {
     name: "GODO",
     href: "/blog/i-built-my-own-ai-agent-godo",
     external: false,
-    description: "a terminal AI agent that manages tasks, runs shell commands and remembers context across sessions.",
+    description:
+      "a terminal AI agent that manages tasks, runs shell commands and remembers context across sessions.",
   },
   {
     name: "CodeLtix",
     href: "/blog/linux-learnig-platform-with-live-terminal",
     external: false,
-    description: "a platform for learning Linux and full-stack development, with courses and a live terminal.",
+    description:
+      "a platform for learning Linux and full-stack development, with courses and a live terminal.",
   },
   {
     name: "GitaLink",
     href: "https://gitalink.in",
     external: true,
-    description: "a Bhagavad Gita reading site for busy people. It took me 1.5 years to ship.",
+    description:
+      "a Bhagavad Gita reading site for busy people. It took me 1.5 years to ship.",
   },
 ] as const;
 
@@ -81,21 +87,15 @@ function formatYearMonth(date: Date) {
   return `${y}-${m}`;
 }
 
-export default function Home({
-  latestPosts,
-}: {
-  latestPosts: BlogPost[];
-  projects?: BlogPost[];
-}) {
+export default function Home({ latestPosts }: { latestPosts: BlogPost[] }) {
   const repoCount = PULL_REQUESTS.length;
   const prCount = PULL_REQUESTS.reduce((sum, r) => sum + r.prs.length, 0);
 
   return (
     <div className="mx-auto max-w-[68ch] px-6 font-mono text-[15px] leading-7 break-words text-man-text">
-      <header className="flex justify-between py-8 text-[13px] text-man-dim">
+      <PageHeader>
         <span>BIISAL(1)</span>
-        <span>BIISAL(1)</span>
-      </header>
+      </PageHeader>
 
       <main className="pt-[8vh] pb-[14vh]">
         <section className="mt-14">
@@ -112,8 +112,8 @@ export default function Home({
           <h2 className="font-bold text-man-bright">SYNOPSIS</h2>
           <div className="mt-2 space-y-4 sm:pl-[4ch]">
             <p>
-              <b className="text-man-bright">biisal</b> [--backend] [--fullstack]
-              [--quiet]
+              <b className="text-man-bright">biisal</b> [--backend]
+              [--fullstack]
             </p>
           </div>
         </section>
@@ -299,11 +299,6 @@ export default function Home({
           </div>
         </section>
       </main>
-
-      <footer className="flex justify-between py-8 text-[13px] text-man-dim">
-        <span>codeltix.com</span>
-        <span>2026</span>
-      </footer>
     </div>
   );
 }

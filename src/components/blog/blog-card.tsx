@@ -13,9 +13,14 @@ function formatYearMonth(date: Date) {
 export function BlogCard({ post }: BlogCardProps) {
   return (
     <li className="gap-[2ch] sm:flex">
-      <span className="shrink-0 text-man-dim">{formatYearMonth(post.created_at)}</span>
+      <span className="shrink-0 text-man-dim">
+        {formatYearMonth(post.created_at)}
+      </span>
       <br className="sm:hidden" />
-      <Link to={`/blog/${post.slug}`} className="text-man-accent underline underline-offset-4">
+      <Link
+        to={`/blog/${post.slug}`}
+        className="text-man-accent underline underline-offset-4"
+      >
         {post.title}
       </Link>
     </li>

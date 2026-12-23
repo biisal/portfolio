@@ -2,7 +2,11 @@ import { getPosts } from "@/lib/blogs";
 import { NAME, SITE, SITE_DESC } from "@/lib/site";
 
 const esc = (s = "") =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 
 export const GET = () => {
   const items = getPosts()

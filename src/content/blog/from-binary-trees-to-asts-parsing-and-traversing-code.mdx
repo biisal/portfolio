@@ -13,39 +13,184 @@ date: "2026-11-23T00:00:00.000Z"
 import "@/styles/blogs/from-binary-trees-to-asts-parsing-and-traversing-code/ast-cover.css";
 import "@/styles/blogs/from-binary-trees-to-asts-parsing-and-traversing-code/ast-pipeline.css";
 
-<div class="ast-cover" role="img" aria-label="Animated binary tree for the expression a + b * c, lit up in pre-order">
+<div
+  class="ast-cover"
+  role="img"
+  aria-label="Animated binary tree for the expression a + b * c, lit up in pre-order"
+>
   <svg viewBox="0 0 800 400" aria-hidden="true">
     <defs>
-    <linearGradient id="ast-flow-1" gradientUnits="userSpaceOnUse" x1="368.0" y1="114.0" x2="339.2" y2="135.6">
-      <stop offset="0" style={{stopColor: "var(--accent)", stopOpacity: 0}} />
-      <stop offset="1" style={{stopColor: "var(--accent)", stopOpacity: 1}} />
-    </linearGradient>
-    <linearGradient id="ast-flow-2" gradientUnits="userSpaceOnUse" x1="432.0" y1="114.0" x2="460.8" y2="135.6">
-      <stop offset="0" style={{stopColor: "var(--accent)", stopOpacity: 0}} />
-      <stop offset="1" style={{stopColor: "var(--accent)", stopOpacity: 1}} />
-    </linearGradient>
-    <linearGradient id="ast-flow-3" gradientUnits="userSpaceOnUse" x1="534.7" y1="241.0" x2="522.9" y2="255.4">
-      <stop offset="0" style={{stopColor: "var(--accent)", stopOpacity: 0}} />
-      <stop offset="1" style={{stopColor: "var(--accent)", stopOpacity: 1}} />
-    </linearGradient>
-    <linearGradient id="ast-flow-4" gradientUnits="userSpaceOnUse" x1="585.3" y1="241.0" x2="597.1" y2="255.4">
-      <stop offset="0" style={{stopColor: "var(--accent)", stopOpacity: 0}} />
-      <stop offset="1" style={{stopColor: "var(--accent)", stopOpacity: 1}} />
-    </linearGradient>
+      <linearGradient
+        id="ast-flow-1"
+        gradientUnits="userSpaceOnUse"
+        x1="368.0"
+        y1="114.0"
+        x2="339.2"
+        y2="135.6"
+      >
+        <stop
+          offset="0"
+          style={{ stopColor: "var(--accent)", stopOpacity: 0 }}
+        />
+        <stop
+          offset="1"
+          style={{ stopColor: "var(--accent)", stopOpacity: 1 }}
+        />
+      </linearGradient>
+      <linearGradient
+        id="ast-flow-2"
+        gradientUnits="userSpaceOnUse"
+        x1="432.0"
+        y1="114.0"
+        x2="460.8"
+        y2="135.6"
+      >
+        <stop
+          offset="0"
+          style={{ stopColor: "var(--accent)", stopOpacity: 0 }}
+        />
+        <stop
+          offset="1"
+          style={{ stopColor: "var(--accent)", stopOpacity: 1 }}
+        />
+      </linearGradient>
+      <linearGradient
+        id="ast-flow-3"
+        gradientUnits="userSpaceOnUse"
+        x1="534.7"
+        y1="241.0"
+        x2="522.9"
+        y2="255.4"
+      >
+        <stop
+          offset="0"
+          style={{ stopColor: "var(--accent)", stopOpacity: 0 }}
+        />
+        <stop
+          offset="1"
+          style={{ stopColor: "var(--accent)", stopOpacity: 1 }}
+        />
+      </linearGradient>
+      <linearGradient
+        id="ast-flow-4"
+        gradientUnits="userSpaceOnUse"
+        x1="585.3"
+        y1="241.0"
+        x2="597.1"
+        y2="255.4"
+      >
+        <stop
+          offset="0"
+          style={{ stopColor: "var(--accent)", stopOpacity: 0 }}
+        />
+        <stop
+          offset="1"
+          style={{ stopColor: "var(--accent)", stopOpacity: 1 }}
+        />
+      </linearGradient>
     </defs>
-    <line class="edge" style={{"--i": 1}} pathLength="1" x1="368.0" y1="114.0" x2="272.0" y2="186.0" />
-    <line class="edge" style={{"--i": 2}} pathLength="1" x1="432.0" y1="114.0" x2="528.0" y2="186.0" />
-    <line class="edge" style={{"--i": 3}} pathLength="1" x1="534.7" y1="241.0" x2="495.3" y2="289.0" />
-    <line class="edge" style={{"--i": 4}} pathLength="1" x1="585.3" y1="241.0" x2="624.7" y2="289.0" />
-    <line class="flow" style={{"--i": 1, "--dx": "-67.2px", "--dy": "50.4px"}} stroke="url(#ast-flow-1)" x1="368.0" y1="114.0" x2="339.2" y2="135.6" />
-    <line class="flow" style={{"--i": 2, "--dx": "67.2px", "--dy": "50.4px"}} stroke="url(#ast-flow-2)" x1="432.0" y1="114.0" x2="460.8" y2="135.6" />
-    <line class="flow" style={{"--i": 3, "--dx": "-27.5px", "--dy": "33.7px"}} stroke="url(#ast-flow-3)" x1="534.7" y1="241.0" x2="522.9" y2="255.4" />
-    <line class="flow" style={{"--i": 4, "--dx": "27.5px", "--dy": "33.7px"}} stroke="url(#ast-flow-4)" x1="585.3" y1="241.0" x2="597.1" y2="255.4" />
-    <g class="node" style={{"--i": 0}}><circle cx="400" cy="90" r="34" /><text x="400" y="90">{"+"}</text></g>
-    <g class="node" style={{"--i": 1}}><circle cx="240" cy="210" r="34" /><text x="240" y="210">{"a"}</text></g>
-    <g class="node" style={{"--i": 2}}><circle cx="560" cy="210" r="34" /><text x="560" y="210">{"*"}</text></g>
-    <g class="node" style={{"--i": 3}}><circle cx="470" cy="320" r="34" /><text x="470" y="320">{"b"}</text></g>
-    <g class="node" style={{"--i": 4}}><circle cx="650" cy="320" r="34" /><text x="650" y="320">{"c"}</text></g>
+    <line
+      class="edge"
+      style={{ "--i": 1 }}
+      pathLength="1"
+      x1="368.0"
+      y1="114.0"
+      x2="272.0"
+      y2="186.0"
+    />
+    <line
+      class="edge"
+      style={{ "--i": 2 }}
+      pathLength="1"
+      x1="432.0"
+      y1="114.0"
+      x2="528.0"
+      y2="186.0"
+    />
+    <line
+      class="edge"
+      style={{ "--i": 3 }}
+      pathLength="1"
+      x1="534.7"
+      y1="241.0"
+      x2="495.3"
+      y2="289.0"
+    />
+    <line
+      class="edge"
+      style={{ "--i": 4 }}
+      pathLength="1"
+      x1="585.3"
+      y1="241.0"
+      x2="624.7"
+      y2="289.0"
+    />
+    <line
+      class="flow"
+      style={{ "--i": 1, "--dx": "-67.2px", "--dy": "50.4px" }}
+      stroke="url(#ast-flow-1)"
+      x1="368.0"
+      y1="114.0"
+      x2="339.2"
+      y2="135.6"
+    />
+    <line
+      class="flow"
+      style={{ "--i": 2, "--dx": "67.2px", "--dy": "50.4px" }}
+      stroke="url(#ast-flow-2)"
+      x1="432.0"
+      y1="114.0"
+      x2="460.8"
+      y2="135.6"
+    />
+    <line
+      class="flow"
+      style={{ "--i": 3, "--dx": "-27.5px", "--dy": "33.7px" }}
+      stroke="url(#ast-flow-3)"
+      x1="534.7"
+      y1="241.0"
+      x2="522.9"
+      y2="255.4"
+    />
+    <line
+      class="flow"
+      style={{ "--i": 4, "--dx": "27.5px", "--dy": "33.7px" }}
+      stroke="url(#ast-flow-4)"
+      x1="585.3"
+      y1="241.0"
+      x2="597.1"
+      y2="255.4"
+    />
+    <g class="node" style={{ "--i": 0 }}>
+      <circle cx="400" cy="90" r="34" />
+      <text x="400" y="90">
+        {"+"}
+      </text>
+    </g>
+    <g class="node" style={{ "--i": 1 }}>
+      <circle cx="240" cy="210" r="34" />
+      <text x="240" y="210">
+        {"a"}
+      </text>
+    </g>
+    <g class="node" style={{ "--i": 2 }}>
+      <circle cx="560" cy="210" r="34" />
+      <text x="560" y="210">
+        {"*"}
+      </text>
+    </g>
+    <g class="node" style={{ "--i": 3 }}>
+      <circle cx="470" cy="320" r="34" />
+      <text x="470" y="320">
+        {"b"}
+      </text>
+    </g>
+    <g class="node" style={{ "--i": 4 }}>
+      <circle cx="650" cy="320" r="34" />
+      <text x="650" y="320">
+        {"c"}
+      </text>
+    </g>
   </svg>
 </div>
 
@@ -111,7 +256,11 @@ The frontend reads the raw code and creates a tree representation (AST) so the n
 Means:  
 Your code → Compiler frontend reads it → Creates an AST → Backend processes it → Machine code.
 
-<div class="ast-pipeline" role="img" aria-label="Your code, compiler frontend, AST, backend, machine code">
+<div
+  class="ast-pipeline"
+  role="img"
+  aria-label="Your code, compiler frontend, AST, backend, machine code"
+>
   <div class="step">Your code</div>
   <div class="arrow"></div>
   <div class="step">Compiler frontend reads it</div>
@@ -123,7 +272,7 @@ Your code → Compiler frontend reads it → Creates an AST → Backend processe
   <div class="step">Machine code</div>
 </div>
 
-There are many tools built with this concept that we use eveyday, not just language compilers. For example, Prettier, Oxlint, and Babel.    
+There are many tools built with this concept that we use eveyday, not just language compilers. For example, Prettier, Oxlint, and Babel.  
 If you've worked with the JS ecosystem, especially React, you might have come across Babel.
 
 What does Babel do? It takes the latest JavaScript syntax you write and transforms it into code that is compatible with older browsers.

@@ -6,6 +6,7 @@ import BlogPagination from "@/components/blog/blog-pagination";
 import { BlogTags } from "@/components/blog/blog-tags";
 import { Comments } from "@/components/blog/comments";
 import SocialShare from "@/components/blog/social-share";
+import { PageHeader } from "@/components/page-header";
 import Base from "@/layouts/Base.astro";
 import { getAdjacentPosts, getPostEntry, getPosts } from "@/lib/blogs";
 import { FALLBACK_OG, SITE } from "@/lib/site";
@@ -43,25 +44,24 @@ const readMins = Math.max(1, Math.round(words / 220));
     mainEntityOfPage: `${SITE}/blog/${post.slug}`,
   }}
 >
-  <div class="post-theme mx-auto max-w-[68ch] px-6 font-mono text-[15px] leading-7 break-words text-man-text">
-    <header class="flex justify-between py-8 text-[13px] text-man-dim">
+  <div class="post-theme mx-auto max-w-[68ch] px-6 font-mono text-[15px] leading-7 wrap-break-word text-man-text">
+    <PageHeader>
       <a href="/blog" id="back-to-blogs" class="text-man-accent underline underline-offset-4">
         ← notes(1)
       </a>
-      <a href="/" class="hover:text-man-bright">BIISAL(1)</a>
-    </header>
+    </PageHeader>
 
-    <main class="pt-6 pb-20">
+    <main class="pt-2 pb-16">
       <article>
-        <header class="mb-10">
-          <h1 class="font-bold text-man-bright">{post.title}</h1>
-          <p class="text-[13px] text-man-dim">
-            <time datetime={post.created_at.toISOString()}>{isoDate}</time>
-            {" · "}{readMins} min read
-          </p>
-        </header>
+        <section class="pt-16">
+            <h1 class="font-bold text-man-bright">{post.title}</h1>
+            <p class="text-[13px] text-man-dim">
+              <time datetime={post.created_at.toISOString()}>{isoDate}</time>
+              {" · "}{readMins} min read
+            </p>
+        </section>
 
-        <div class="html-post">
+        <div class="html-post mt-6">
           <Content />
         </div>
 
@@ -70,8 +70,10 @@ const readMins = Math.max(1, Math.round(words / 220));
         <BlogPagination prevPost={prevPost} nextPost={nextPost} />
 
         <section class="mt-14">
-          <h2 class="mb-6 font-bold text-man-bright">COMMENTS</h2>
-          <Comments client:idle />
+          <h2 class="font-bold text-man-bright">COMMENTS</h2>
+          <div class="mt-4 sm:pl-[4ch]">
+            <Comments client:idle />
+          </div>
         </section>
       </article>
     </main>

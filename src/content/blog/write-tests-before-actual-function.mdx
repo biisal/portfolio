@@ -28,10 +28,10 @@ in TDD you write the automated test first before the actual code (RED-GREEN-REFA
 
 ### But Why?
 
--   It ensures that you are confidant about what will your function do (your plan becomes stronger)
--   Your compiler (errors) helps you to write the code.
--   You get aware of the edge cases first.
--   You write the only thing you need to write.
+- It ensures that you are confidant about what will your function do (your plan becomes stronger)
+- Your compiler (errors) helps you to write the code.
+- You get aware of the edge cases first.
+- You write the only thing you need to write.
 
 ### Also you need to know when you should use this
 
@@ -79,14 +79,14 @@ in TDD, you'r not testing what exists, but you define what should exist
 
 if your test fails, that's good. it proves that:
 
--   the test is being excuteed perfectly
--   you are not gettng a false positive
--   useful when you will have multiple test files with multiple test functions
+- the test is being excuteed perfectly
+- you are not gettng a false positive
+- useful when you will have multiple test files with multiple test functions
 
 #### Now you have a clear target that:
 
--   where and which function you need to write
--   you have a clear goal that you need to only pass the test
+- where and which function you need to write
+- you have a clear goal that you need to only pass the test
 
 ### 🟢 TDD - GREEN
 
@@ -102,9 +102,9 @@ Remember that you dont need to write the actual function yet
 
 You just need to satisfy the compiler that your function exists with the correct signature
 
--   Now your test should fail again with different error message
--   Here you make sure that you got the exact error you were expecting
--   The error will tell you what the test expecting and you have to write it
+- Now your test should fail again with different error message
+- Here you make sure that you got the exact error you were expecting
+- The error will tell you what the test expecting and you have to write it
 
 i was thinking "why return 0, beacuse i know it will fail 🙂 and the simple ans is `side * side`"  
 Actually it's about intergrity. By writing this enough code to satisfy the compiler you get to see the test fail with a real message : `got 0 want 4`
@@ -113,7 +113,7 @@ Now you will fix it properly
 
 ```go
 func SquareArea(side int) int {
-    return side * side 
+    return side * side
 }
 
 ```
@@ -122,14 +122,14 @@ func SquareArea(side int) int {
 
 You have a green signal, you can :
 
--   Clean Code: you can rename variables or simplify the math. Since the test is passing, you can change the structure of the code without changing its behavior
--   Refactor your test too, like making helper functions, add table-driven-test if needed so you can add more test cases easily
--   Run tests and check if the test is passing perfectly
+- Clean Code: you can rename variables or simplify the math. Since the test is passing, you can change the structure of the code without changing its behavior
+- Refactor your test too, like making helper functions, add table-driven-test if needed so you can add more test cases easily
+- Run tests and check if the test is passing perfectly
 
 #### Final Summary: The TDD Rhythm
 
-| Phase | What you do | What you want |
-| --- | --- | --- |
-| 🔴 RED | Write a test that fails (or won't compile). | Define the requirement. |
-| 🟢 GREEN | Write the minimal code to pass the test. | Prove the logic works. |
-| 🟡 REFACTOR | Clean up the code and tests. | Ensure long-term quality. |
+| Phase       | What you do                                 | What you want             |
+| ----------- | ------------------------------------------- | ------------------------- |
+| 🔴 RED      | Write a test that fails (or won't compile). | Define the requirement.   |
+| 🟢 GREEN    | Write the minimal code to pass the test.    | Prove the logic works.    |
+| 🟡 REFACTOR | Clean up the code and tests.                | Ensure long-term quality. |

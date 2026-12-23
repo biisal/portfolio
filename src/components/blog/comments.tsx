@@ -1,6 +1,10 @@
 import Giscus from "@giscus/react";
 
+import { useTheme } from "@/lib/theme";
+
 export function Comments() {
+  const theme = useTheme();
+
   return (
     <Giscus
       repo="biisal/blog-comments"
@@ -12,7 +16,7 @@ export function Comments() {
       reactionsEnabled="1"
       emitMetadata="1"
       inputPosition="bottom"
-      theme="noborder_dark"
+      theme={theme === "dark" ? "noborder_dark" : "noborder_light"}
       lang="en"
       loading="lazy"
     />
