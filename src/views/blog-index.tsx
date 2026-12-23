@@ -1,29 +1,19 @@
 import { BlogList } from "@/components/blog/blog-list";
-import { PageShell } from "@/components/page-shell";
 import type { BlogPost } from "@/lib/types";
 
 export default function BlogIndex({ allPosts }: { allPosts: BlogPost[] }) {
-
   return (
-    <PageShell compact>
-      <header className="mb-16">
-        <h1 className="font-serif text-5xl font-normal tracking-normal mb-4 text-blog-white md:text-6xl">
-          Blogs
-        </h1>
-        <p className="text-2xl text-blog-fg opacity-80">
-          Things I&apos;ve written.
-          <br />
-          <span className="text-xs text-muted-foreground">
-            I may be wrong sometimes, so don’t trust everything I say 100%.
-          </span>
-        </p>
+    <div className="mx-auto max-w-[68ch] px-6 font-mono text-[15px] leading-7 break-words text-man-text">
+      <header className="py-8 text-[13px]">
+        <a href="/" className="text-man-accent underline underline-offset-4">
+          ← biisal(1)
+        </a>
       </header>
 
-      {allPosts.length === 0 ? (
-        <p className="text-lg text-blog-fg opacity-80">No posts found.</p>
-      ) : (
-        <BlogList posts={allPosts} />
-      )}
-    </PageShell>
+      <main className="pt-6 pb-20">
+        <h1 className="mb-6 font-bold text-man-bright">NOTES</h1>
+        {allPosts.length === 0 ? <p>No posts found.</p> : <BlogList posts={allPosts} />}
+      </main>
+    </div>
   );
 }

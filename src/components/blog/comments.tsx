@@ -12,8 +12,9 @@ export function Comments() {
       reactionsEnabled="1"
       emitMetadata="1"
       inputPosition="bottom"
-      theme="dark"
+      theme="noborder_dark"
       lang="en"
+      loading="lazy"
     />
   );
 }

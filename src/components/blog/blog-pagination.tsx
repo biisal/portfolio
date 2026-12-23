@@ -17,38 +17,32 @@ export default function BlogPagination({
   if (!prevPost && !nextPost) return null;
 
   return (
-    <div className="mt-16 pt-12 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-8">
-      <div className="flex flex-col items-start">
+    <section className="mt-14">
+      <h2 className="font-bold text-man-bright">SEE ALSO</h2>
+      <div className="mt-2 space-y-2 sm:pl-[4ch]">
         {prevPost && (
-          <Link
-            to={`/blog/${prevPost.slug}`}
-            className="group flex flex-col gap-2 items-start max-w-full text-left"
-          >
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-blog-fg group-hover:text-blog-white transition-colors">
-              ← Previous Post
-            </span>
-            <span className="text-lg font-medium tracking-tight text-blog-white transition-colors group-hover:text-signal line-clamp-2 leading-snug">
+          <p>
+            <span className="text-man-dim">prev  </span>
+            <Link
+              to={`/blog/${prevPost.slug}`}
+              className="text-man-accent underline underline-offset-4"
+            >
               {prevPost.title}
-            </span>
-          </Link>
+            </Link>
+          </p>
         )}
-      </div>
-
-      <div className="flex flex-col items-end text-right">
         {nextPost && (
-          <Link
-            to={`/blog/${nextPost.slug}`}
-            className="group flex flex-col gap-2 items-end max-w-full text-right"
-          >
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-blog-fg group-hover:text-blog-white transition-colors">
-              Next Post →
-            </span>
-            <span className="text-lg font-medium tracking-tight text-blog-white transition-colors group-hover:text-signal line-clamp-2 leading-snug">
+          <p>
+            <span className="text-man-dim">next  </span>
+            <Link
+              to={`/blog/${nextPost.slug}`}
+              className="text-man-accent underline underline-offset-4"
+            >
               {nextPost.title}
-            </span>
-          </Link>
+            </Link>
+          </p>
         )}
       </div>
-    </div>
+    </section>
   );
 }

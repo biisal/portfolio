@@ -11,11 +11,17 @@ export interface ExperienceItem {
 /** Newest first. Add past roles below; every field except role, company and summary is optional. */
 export const experience: ExperienceItem[] = [
   {
+    role: "Software Engineer (Backend)",
+    company: "Ease Account",
+    period: "Oct 2026 - now",
+    summary: "",
+  },
+  {
     role: "Software Engineer & Team Lead",
     company: "EnhanceAI Art",
-    period: "Dec 2025 — Oct 2026",
+    period: "Dec 2025 - Oct 2026",
     summary:
-      "Lead full-stack development of an AI creation platform and manage the engineering team - planning work, reviewing code, and shipping across web, API, and infrastructure.",
+      "AI generation pipeline, public REST API, billing and key management, leading the engineering team.",
     highlights: [
       "Designed the AI generation pipeline (provider adapters, signed webhooks, and a background polling worker) powering image, video, audio, and text models.",
       "Built the public REST API for external developers - API-key auth, OpenAPI documentation, request validation, and a stable typed error contract.",

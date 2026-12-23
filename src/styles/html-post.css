@@ -1,30 +1,19 @@
-/* Post-page palette, from mrinalxdev.github.io (dark theme). */
+/* Post-page palette: matched directly to biisal(1). */
 .post-theme {
-  --post-text: #e0dbd1;
-  --post-muted: #9b9486;
-  --post-line: #2c2823;
-  --post-accent: #b9a98b;
-  --post-code-bg: #221f1b;
+  --post-text: #e8e6df;
+  --post-body: #a9aca6;
+  --post-muted: #7d8079;
+  --post-line: #202328;
+  --post-accent: #d9a866;
+  --post-code-bg: #111317;
 }
 
-/*
- * Styles for HTML blog posts (`content/blog/*.html`). Sizes follow
- * mrinalxdev.github.io's article layout (Newsreader 1.1875rem/1.8 body).
- * Authoring rule: semantic HTML only, no inline styles, no own <head>/fonts.
- * Post-specific styling (e.g. diagrams) lives in the post HTML as Tailwind classes.
- * Extras: .lede, .callout, figure > figcaption.
- */
 .html-post {
-  font-size: 1.1875rem;
+  font-size: 15px;
   line-height: 1.8;
   font-weight: 400;
-  color: var(--post-text);
-}
-
-@media (max-width: 480px) {
-  .html-post {
-    font-size: 1.125rem;
-  }
+  color: var(--post-body);
+  word-wrap: break-word;
 }
 
 .html-post p,
@@ -36,7 +25,7 @@
 .html-post > p,
 .html-post > ul,
 .html-post > ol {
-  margin: 1.6rem 0 0;
+  margin: 1.25rem 0 0;
 }
 .html-post > :first-child {
   margin-top: 0;
@@ -46,31 +35,30 @@
 .html-post h2,
 .html-post h3,
 .html-post h4 {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 700;
   color: var(--post-text);
+  letter-spacing: -0.01em;
 }
 
 .html-post h1 {
-  font-size: clamp(2.1rem, 6vw, 2.8rem);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  margin: 4.5rem 0 1.25rem;
+  font-size: 15px;
+  line-height: 1.35;
+  margin: 3.25rem 0 1rem;
 }
 .html-post h2 {
-  font-size: 2.25rem;
-  line-height: 1.3;
-  margin: 4.5rem 0 1.25rem;
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 3rem 0 0.85rem;
 }
 .html-post h3 {
-  font-size: 1.5rem;
-  line-height: 1.4;
-  margin: 3rem 0 1rem;
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 2.25rem 0 0.7rem;
 }
 .html-post h4 {
-  font-size: 1.25rem;
-  line-height: 1.4;
-  margin: 2rem 0 0.75rem;
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 1.75rem 0 0.5rem;
 }
 .html-post h1 + p,
 .html-post h2 + p,
@@ -80,41 +68,37 @@
 }
 
 .html-post .lede {
-  font-size: 1.25rem;
-  line-height: 1.6;
-  font-style: italic;
-  color: var(--post-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--post-text);
 }
 
 .html-post a {
   color: var(--post-accent);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--post-accent) 35%, transparent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
-  transition:
-    color 0.2s ease,
-    text-decoration-color 0.2s ease;
+  text-underline-offset: 4px;
+  transition: opacity 0.15s ease;
 }
 .html-post a:hover {
-  color: var(--post-text);
-  text-decoration-color: var(--post-text);
+  opacity: 0.85;
 }
 
-.html-post strong {
+.html-post strong,
+.html-post b {
   color: var(--post-text);
   font-weight: 700;
 }
 
 .html-post .bold {
   font-weight: 700;
+  color: var(--post-text);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .html-post ul,
 .html-post ol {
-  padding-left: 1.2rem;
+  padding-left: 1.5rem;
 }
 .html-post ul {
   list-style: disc;
@@ -123,34 +107,32 @@
   list-style: decimal;
 }
 .html-post li {
-  margin-top: 0.55rem;
+  margin-top: 0.45rem;
   padding-left: 0.25rem;
 }
 .html-post li::marker {
   color: var(--post-muted);
 }
 
-.html-post code {
-  font-family: var(--font-mono);
-}
 .html-post :not(pre) > code {
-  font-size: 0.85em;
+  font-size: 0.9em;
   background-color: var(--post-code-bg);
-  border-radius: 0.25rem;
+  border: 1px solid var(--post-line);
+  border-radius: 3px;
   padding: 0.1em 0.35em;
   color: var(--post-text);
 }
 
-/* Code blocks: raw <pre> before highlighting, .shiki after */
+/* Fenced code blocks */
 .html-post pre {
-  margin: 1.6rem 0 2.5rem;
-  padding: 1.25rem 1.4rem;
+  margin: 1.5rem 0 2rem;
+  padding: 1rem 1.2rem;
   overflow-x: auto;
   background-color: var(--post-code-bg) !important;
-  border-radius: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  line-height: 1.75;
+  border: 1px solid var(--post-line);
+  border-radius: 4px;
+  font-size: 13.5px;
+  line-height: 1.7;
   -webkit-overflow-scrolling: touch;
 }
 .html-post pre code {
@@ -162,48 +144,46 @@
 }
 
 .html-post blockquote {
-  margin: 3rem 0;
-  padding: 0 0 0 1.5rem;
-  border-left: 1px solid var(--post-line);
-  font-size: 1.3rem;
-  line-height: 1.6;
-  font-style: italic;
+  margin: 2rem 0;
+  padding: 0.15rem 0 0.15rem 1.25rem;
+  border-left: 2px solid var(--post-accent);
   color: var(--post-muted);
 }
 
 .html-post table {
   width: 100%;
-  margin: 1.6rem 0;
+  margin: 1.75rem 0;
   border-collapse: collapse;
   border: 1px solid var(--post-line);
-  font-size: 1rem;
+  font-size: 13.5px;
   line-height: 1.6;
 }
 .html-post th,
 .html-post td {
   border: 1px solid var(--post-line);
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 0.85rem;
   text-align: left;
-  color: var(--post-muted);
+  color: var(--post-body);
 }
 .html-post th {
   background-color: var(--post-code-bg);
   color: var(--post-text);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .html-post img,
 .html-post video {
   max-width: 100%;
   height: auto;
-  border-radius: 0.375rem;
+  border-radius: 4px;
+  border: 1px solid var(--post-line);
 }
 .html-post figure {
-  margin: 2.5rem 0;
+  margin: 2rem 0;
 }
 .html-post figcaption {
   margin-top: 0.5rem;
-  font-size: 0.9rem;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--post-muted);
   text-align: center;
@@ -212,14 +192,14 @@
 .html-post hr {
   border: 0;
   border-top: 1px solid var(--post-line);
-  margin: 4rem 0;
+  margin: 3rem 0;
 }
 
 .html-post .callout {
-  margin: 1.6rem 0;
+  margin: 1.75rem 0;
   border: 1px solid var(--post-line);
   border-left: 2px solid var(--post-accent);
   background-color: var(--post-code-bg);
-  border-radius: 0.375rem;
-  padding: 1rem 1.25rem;
+  border-radius: 4px;
+  padding: 0.9rem 1.15rem;
 }

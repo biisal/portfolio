@@ -15,19 +15,18 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+const entry = getPostEntry(post.slug);
 const { prevPost, nextPost } = getAdjacentPosts(post.slug);
-const { Content } = await render(getPostEntry(post.slug));
+const { Content } = await render(entry);
 const image = post.coverImage || FALLBACK_OG;
-const date = post.created_at.toLocaleDateString("en-GB", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
+
+const isoDate = post.created_at.toISOString().slice(0, 10);
+const words = (entry.body ?? "").trim().split(/\s+/).filter(Boolean).length;
+const readMins = Math.max(1, Math.round(words / 220));
 ---
 
 <Base
-  title={`${post.title} | Avisek Ray Blog`}
+  title={`${post.title} — biisal(1)`}
   description={post.excerpt}
   image={image}
   type="article"
@@ -44,36 +43,40 @@ const date = post.created_at.toLocaleDateString("en-GB", {
     mainEntityOfPage: `${SITE}/blog/${post.slug}`,
   }}
 >
-  <div class="min-h-screen text-blog-fg">
-    <div
-      class="mx-auto post-theme box-border max-w-216 px-6 pt-16 pb-28 sm:pt-24 md:px-6 md:pt-24 md:pb-28"
-    >
-      <a
-        href="/blog"
-        id="back-to-blogs"
-        class="text-(--post-accent) hover:underline mb-12 block text-[0.95rem]"
-      >
-        ← Back to All Blogs
+  <div class="post-theme mx-auto max-w-[68ch] px-6 font-mono text-[15px] leading-7 break-words text-man-text">
+    <header class="flex justify-between py-8 text-[13px] text-man-dim">
+      <a href="/blog" id="back-to-blogs" class="text-man-accent underline underline-offset-4">
+        ← notes(1)
       </a>
+      <a href="/" class="hover:text-man-bright">BIISAL(1)</a>
+    </header>
+
+    <main class="pt-6 pb-20">
       <article>
-        <header class="mb-8">
-          <div class="mb-5 text-[0.95rem] leading-[1.8] text-(--post-muted)">{date}</div>
-          <h1
-            class="font-serif font-normal leading-[1.15] tracking-[-0.015em] text-(--post-text) text-[clamp(2.1rem,6vw,2.8rem)]"
-          >
-            {post.title}
-          </h1>
+        <header class="mb-10">
+          <h1 class="font-bold text-man-bright">{post.title}</h1>
+          <p class="text-[13px] text-man-dim">
+            <time datetime={post.created_at.toISOString()}>{isoDate}</time>
+            {" · "}{readMins} min read
+          </p>
         </header>
-        <div class="relative wrap-break-words max-w-none text-blog-fg">
-          <div class="html-post"><Content /></div>
-          <BlogTags tags={post.tags} className="my-8" />
+
+        <div class="html-post">
+          <Content />
         </div>
+
+        <BlogTags tags={post.tags} className="mt-14" />
         {post.excerpt && <SocialShare title={post.title} excerpt={post.excerpt} client:visible />}
         <BlogPagination prevPost={prevPost} nextPost={nextPost} />
-        <Comments client:visible />
+
+        <section class="mt-14">
+          <h2 class="mb-6 font-bold text-man-bright">COMMENTS</h2>
+          <Comments client:idle />
+        </section>
       </article>
-    </div>
+    </main>
   </div>
+
   <script is:inline>
     // Came from the blog list: go back so the browser restores its scroll position.
     document.getElementById("back-to-blogs")?.addEventListener("click", (e) => {

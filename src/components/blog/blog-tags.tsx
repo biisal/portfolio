@@ -1,6 +1,4 @@
 import { Link } from "@/components/link";
-
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface BlogTagsProps {
@@ -12,12 +10,19 @@ export function BlogTags({ tags, className }: BlogTagsProps) {
   if (!tags || tags.length === 0) return null;
 
   return (
-    <div className={cn("flex flex-wrap items-center gap-2", className)}>
-      {tags.map((tag) => (
-        <Button key={tag} variant="outline" asChild size="sm">
-          <Link to={`/tags/${encodeURIComponent(tag)}`}>{tag}</Link>
-        </Button>
-      ))}
-    </div>
+    <section className={cn(className)}>
+      <h2 className="font-bold text-man-bright">TAGS</h2>
+      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 sm:pl-[4ch]">
+        {tags.map((tag) => (
+          <Link
+            key={tag}
+            to={`/tags/${encodeURIComponent(tag)}`}
+            className="text-man-accent underline underline-offset-4"
+          >
+            #{tag}
+          </Link>
+        ))}
+      </p>
+    </section>
   );
 }

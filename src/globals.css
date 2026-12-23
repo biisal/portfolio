@@ -15,35 +15,35 @@
 @custom-variant short-560 (@media (max-height: 560px));
 
 :root {
-  --background: #151515;
-  --foreground: #e9e6df;
+  --background: #0b0c0e;
+  --foreground: #e8e6df;
 
-  --card: #151512;
-  --card-foreground: #e9e6df;
+  --card: #0f1114;
+  --card-foreground: #e8e6df;
 
-  --popover: #151512;
-  --popover-foreground: #e9e6df;
+  --popover: #0f1114;
+  --popover-foreground: #e8e6df;
 
-  --primary: #e9e6df;
-  --primary-foreground: #0e0e0c;
+  --primary: #d9a866;
+  --primary-foreground: #0b0c0e;
 
-  --secondary: #1a1a17;
-  --secondary-foreground: #e9e6df;
+  --secondary: #14161a;
+  --secondary-foreground: #e8e6df;
 
-  --muted: #1a1a17;
-  --muted-foreground: #b4b1a8;
+  --muted: #14161a;
+  --muted-foreground: #a9aca6;
 
-  --accent: #22221e;
-  --accent-foreground: #e9e6df;
+  --accent: #1a1d22;
+  --accent-foreground: #e8e6df;
 
-  --signal: #e8613c;
+  --signal: #d9a866;
 
   --destructive: #dc2626;
   --destructive-foreground: #fecaca;
 
-  --border: #2a2a25;
-  --input: #2a2a25;
-  --ring: #57554d;
+  --border: #202328;
+  --input: #202328;
+  --ring: #7d8079;
 
   --chart-1: #8f8f8f;
   --chart-2: #737373;
@@ -51,15 +51,22 @@
   --chart-4: #525252;
   --chart-5: #d4d4d4;
 
-  --sidebar: #0b0b0b;
-  --sidebar-foreground: #ededed;
-  --sidebar-primary: #ededed;
-  --sidebar-primary-foreground: #0b0b0b;
-  --sidebar-accent: #1f1f1f;
-  --sidebar-accent-foreground: #ededed;
-  --sidebar-border: #232323;
-  --sidebar-ring: #525252;
-  --radius: 0.5rem;
+  --sidebar: #0b0c0e;
+  --sidebar-foreground: #e8e6df;
+  --sidebar-primary: #d9a866;
+  --sidebar-primary-foreground: #0b0c0e;
+  --sidebar-accent: #1a1d22;
+  --sidebar-accent-foreground: #e8e6df;
+  --sidebar-border: #202328;
+  --sidebar-ring: #7d8079;
+  --radius: 0.375rem;
+
+  /* biisal(1) man-page palette */
+  --man-bg: #0b0c0e;
+  --man-text: #a9aca6;
+  --man-bright: #e8e6df;
+  --man-dim: #7d8079;
+  --man-accent: #d9a866;
 }
 
 @theme inline {
@@ -106,10 +113,14 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --font-mono: var(--font-plex-mono);
   --font-sans: var(--font-newsreader);
   --font-serif: var(--font-newsreader);
   --color-signal: var(--signal);
+  --color-man-bg: var(--man-bg);
+  --color-man-text: var(--man-text);
+  --color-man-bright: var(--man-bright);
+  --color-man-dim: var(--man-dim);
+  --color-man-accent: var(--man-accent);
 
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
@@ -171,7 +182,6 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-optical-sizing: auto;
   }
 
   ::selection {

@@ -2,15 +2,15 @@
 import Home from "@/views/home";
 import Base from "@/layouts/Base.astro";
 import { getPosts } from "@/lib/blogs";
-import { NAME, SITE, SITE_DESC } from "@/lib/site";
+import { NAME, SITE } from "@/lib/site";
 
 const latestPosts = getPosts("all", 4);
 const projects = getPosts("project", 4);
 ---
 
 <Base
-  title={`${NAME} | Full-Stack Developer Portfolio`}
-  description={SITE_DESC}
+  title="biisal(1)"
+  description="A quiet corner of the internet."
   jsonLd={[
     {
       "@context": "https://schema.org",
@@ -23,5 +23,5 @@ const projects = getPosts("project", 4);
     { "@context": "https://schema.org", "@type": "WebSite", name: NAME, url: SITE },
   ]}
 >
-  <Home latestPosts={latestPosts} projects={projects} client:load />
+  <Home latestPosts={latestPosts} projects={projects} />
 </Base>

@@ -4,10 +4,10 @@ import type { BlogPost } from "@/lib/types";
 /** Posts are already sorted newest-first by `getPosts`. */
 export function BlogList({ posts }: { posts: BlogPost[] }) {
   return (
-    <div className="divide-y divide-border border-y border-border">
+    <ul className="space-y-2">
       {posts.map((post) => (
         <BlogCard key={post.id} post={post} />
       ))}
-    </div>
+    </ul>
   );
 }

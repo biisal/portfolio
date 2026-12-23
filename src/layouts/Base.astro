@@ -2,9 +2,7 @@
 import "@/globals.css";
 
 import { Font } from "astro:assets";
-import Dock from "@/components/dock";
 import { KeyboardScroll } from "@/components/keyboard-scroll";
-import { ScrollStickman } from "@/components/scroll-stickman";
 import { cleanModeScript } from "@/lib/clean-mode";
 
 interface Props {
@@ -31,7 +29,7 @@ const url = `${SITE}${path === "/" ? "" : path}`;
 ---
 
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" style="background:#0b0c0e;color:#a9aca6;color-scheme:dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,7 +44,7 @@ const url = `${SITE}${path === "/" ? "" : path}`;
       content="biisal, Avisek Ray, Full Stack Developer, Web Developer, Next.js Developer, React Developer, Django Developer, FastAPI Developer, Go Developer, Software Engineer, Portfolio, AWS, Docker, PostgreSQL, Redis"
     />
     <meta name="author" content="Avisek Ray" />
-    <meta property="og:site_name" content="Avisek Ray Portfolio" />
+    <meta property="og:site_name" content="biisal(1)" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:type" content={type} />
     <meta property="og:url" content={url} />
@@ -82,11 +80,9 @@ const url = `${SITE}${path === "/" ? "" : path}`;
       gtag("config", "G-WECNP4P9E6");
     </script>
   </head>
-  <body class="font-sans antialiased">
-    <div class="fixed inset-0 z-[-1] bg-blog-bg"></div>
+  <body class="bg-man-bg text-man-text font-mono text-[15px] leading-7 break-words">
     <slot />
     <script is:inline>
-      // Reveal `.fade` blocks: on load, or when scrolled into view.
       const io = new IntersectionObserver(
         (entries) => {
           for (const e of entries) {
@@ -102,8 +98,6 @@ const url = `${SITE}${path === "/" ? "" : path}`;
         else requestAnimationFrame(() => el.classList.add("in"));
       }
     </script>
-    <Dock client:only="react" />
-    <ScrollStickman client:only="react" />
     <KeyboardScroll client:only="react" />
   </body>
 </html>
