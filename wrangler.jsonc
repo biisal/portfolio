@@ -2,10 +2,14 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "portfolio",
   "compatibility_date": "2026-11-01",
-  // Static site: Cloudflare serves ./dist straight from the edge, no Worker code.
+  // Static site: Cloudflare serves ./dist straight from the edge. The tiny
+  // worker only inspects `/` so curl/wget get the plain-text man page.
+  "main": "./src/worker.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
+    "run_worker_first": ["/"],
   },
   "previews": {},
 }

@@ -9,7 +9,7 @@ export const TerminalPrompt = ({ className }: TerminalPromptProps) => {
     <p
       className={`flex text-md items-center gap-0 text-blog-orange/90 ${className || ""}`}
     >
-      biisal@<span className="text-blog-white">codeltix-dot-com</span>
+      biisal@<span className="text-blog-white">biis.al</span>
       <ChevronRight className="h-4 w-4 ml-2" />
       <span className="h-5 w-2 bg-foreground/60 animate-pulse" />
     </p>

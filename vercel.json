@@ -3,6 +3,19 @@
   "framework": "astro",
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(curl|Curl|CURL|wget|Wget|WGET|httpie|HTTPie|HTTPIE|libwww-perl).*"
+        }
+      ],
+      "destination": "/man.txt"
+    }
+  ],
   "headers": [
     {
       "source": "/_astro/(.*)",
